@@ -1,0 +1,32 @@
+local a=game.Players.LocalPlayer
+local b=game:GetService("RunService")
+local c
+c=b.Heartbeat:Connect(function()
+pcall(function()
+local d=a.Character
+if not d then return end
+local e=d:FindFirstChild("Humanoid")
+if not e then return end
+e.Health=999999999
+e.MaxHealth=999999999
+for f,g in pairs(d:GetChildren())do
+if g:IsA("BasePart")then
+g.CanTouch=false
+g.CanCollide=false
+end
+end
+end)
+end)
+a.CharacterAdded:Connect(function()
+if c then c:Disconnect()end
+c=b.Heartbeat:Connect(function()
+pcall(function()
+local d=a.Character
+if not d then return end
+local e=d:FindFirstChild("Humanoid")
+if not e then return end
+e.Health=999999999
+e.MaxHealth=999999999
+end)
+end)
+end)
